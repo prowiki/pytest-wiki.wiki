@@ -244,13 +244,15 @@ def test_stderr(capsys):
 
 3. `monkeypatch`
 
+Functions provided in `monkeypatch`:
+
 ```python
-setattr(target, name, value, raising=True)，设置属性；
-delattr(target, name, raising=True)，删除属性；
-setitem(dic, name, value)，字典添加元素；
-delitem(dic, name, raising=True)，字典删除元素；
-setenv(name, value, prepend=None)，设置环境变量；
-delenv(name, raising=True)，删除环境变量；
+setattr(target, name, value, raising=True)
+delattr(target, name, raising=True)
+setitem(dic, name, value)
+delitem(dic, name, raising=True)
+setenv(name, value, prepend=None)
+delenv(name, raising=True)
 ```
 
 Another option is `unittest.mock`. Here's a compare: https://github.com/pytest-dev/pytest/issues/4576
