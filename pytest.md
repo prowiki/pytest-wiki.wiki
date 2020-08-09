@@ -109,4 +109,148 @@ It will run this test case three times with three `passwd`s, respectively.
 
 ### Fixture
 
-TODO
+Fixtures are functions ran before or after test cases.
+
+#### Before test cases
+
+```python
+# test_postcode.py
+
+import pytest
+
+@pytest.fixture()
+def postcode():
+    return '010'
+
+def test_postcode(postcode):
+    assert postcode == '010'
+```
+
+#### After test cases
+
+```python
+# test_db.py
+
+import pytest
+
+@pytest.fixture()
+def db():
+    print('Connection successful')
+    yield
+    print('Connection closed')
+
+def search_user(user_id):
+    d = {
+        '001': 'xiaoming'
+    }
+    return d[user_id]
+
+def test_search(db):
+    assert search_user('001') == 'xiaoming'
+```
+
+Note: use `-s` to show printed contents.
+
+#### Auto use fixtures
+
+```python
+# test_autouse.py
+
+import time
+import pytest
+
+DATE_FORMAT = '%Y-%m-%d %H:%M:%S'
+
+@pytest.fixture(autouse=True)
+def timer_function_scope():
+    start = time.time()
+    yield
+    print(' Time cost: {:.3f}s'.format(time.time() - start))
+
+def test_1():
+    time.sleep(1)
+
+def test_2():
+    time.sleep(2)
+```
+
+Note: use `-s` to show printed contents.
+
+#### Parametrize fixture
+
+```python
+# test_parametrize.py
+
+import pytest
+
+@pytest.fixture(params=[
+    ('redis', '6379'),
+    ('elasticsearch', '9200')
+])
+def param(request):
+    return request.param
+
+@pytest.fixture(autouse=True)
+def db(param):
+    print('\nSucceed to connect %s:%s' % param)
+    yield
+    print('\nSucceed to close %s:%s' % param)
+
+def test_api():
+    assert 1 == 1
+```
+
+Note: use `-s` to show printed contents.
+
+#### Built-in fixtures
+
+1. `tmpdir`
+
+```python
+def test_tmpdir(tmpdir):
+    a_dir = tmpdir.mkdir('mytmpdir')
+    a_file = a_dir.join('tmpfile.txt')
+
+    a_file.write('hello, pytest!')
+
+    assert a_file.read() == 'hello, pytest!'
+```
+
+Another option is `tmpdir_factory`.
+
+2. `copsys`
+
+```python
+# test_capsys.py
+
+import sys
+import pytest
+
+def ping(output):
+    print('Pong...', file=output)
+
+def test_stdout(capsys):
+    ping(sys.stdout)
+    out, err = capsys.readouterr()
+    assert out == 'Pong...\n'
+    assert err == ''
+
+def test_stderr(capsys):
+    ping(sys.stderr)
+    out, err = capsys.readouterr()
+    assert out == ''
+    assert err == 'Pong...\n'
+```
+
+3. `monkeypatch`
+
+```python
+setattr(target, name, value, raising=True)，设置属性；
+delattr(target, name, raising=True)，删除属性；
+setitem(dic, name, value)，字典添加元素；
+delitem(dic, name, raising=True)，字典删除元素；
+setenv(name, value, prepend=None)，设置环境变量；
+delenv(name, raising=True)，删除环境变量；
+```
+
+Another option is `unittest.mock`. Here's a compare: https://github.com/pytest-dev/pytest/issues/4576
