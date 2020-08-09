@@ -37,7 +37,7 @@ def test_raises():
     assert exec_msg == 'a value error'
 ```
 
-### Mar
+### Mark
 
 #### Custom Marks
 
