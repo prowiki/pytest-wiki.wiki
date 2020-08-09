@@ -15,7 +15,7 @@ pip install -U pytest
 ### Usage
 
 1. run all tests in a file: `pytest <test_file_path>`.
-2. with a specific test case: `-k <test_case_name>`.
+2. with a specific test case: `-k <test_case_name>` or `<test_file_path>::<test_case_name>`.
 3. show `print()`: `-s`.
 4. only run *marked* test cases: `-m "<marks>"`
 
